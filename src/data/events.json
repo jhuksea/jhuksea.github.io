@@ -1,0 +1,52 @@
+[
+  {
+    "id": "january",
+    "month": "January",
+    "short": "Info session",
+    "title": "Spring Membership Drive & Information Session",
+    "description": "Meet the group, find out what KSEA is, and hear what is planned for the spring, including mentorship opportunities.",
+    "date": "",
+    "place": "",
+    "link": ""
+  },
+  {
+    "id": "february",
+    "month": "February",
+    "short": "STEM social",
+    "title": "Spring STEM Social & Networking",
+    "description": "A social for undergraduate and graduate students across STEM disciplines to meet each other and the KSEA community.",
+    "date": "",
+    "place": "",
+    "link": ""
+  },
+  {
+    "id": "march",
+    "month": "March",
+    "short": "Webinar: research and grad school",
+    "title": "Professional Webinar: Academic Research & Graduate School",
+    "description": "A researcher or faculty member talks through research opportunities, preparing for graduate school and academic career paths, followed by Q&A.",
+    "date": "",
+    "place": "",
+    "link": ""
+  },
+  {
+    "id": "april",
+    "month": "April",
+    "short": "Research symposium",
+    "title": "Student Research Symposium & Professional Webinar",
+    "description": "Students present their research and meet local KSEA members, with an invited talk on research and career development.",
+    "date": "",
+    "place": "",
+    "link": ""
+  },
+  {
+    "id": "may",
+    "month": "May",
+    "short": "Webinar: industry careers",
+    "title": "Professional Webinar: Industry Careers & Internships",
+    "description": "A STEM professional shares industry experience and advice on internships, career preparation and professional networking.",
+    "date": "",
+    "place": "",
+    "link": ""
+  }
+]

@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinBand from '../components/JoinBand.astro';
+import { site, events, eventCount, formatDate } from '../lib/site';
+---
+
+<Base
+  title={`${site.term} events | ${site.name}`}
+  description={`The ${events.length} events ${site.name} is planning for ${site.term}, from ${events[0].month} to ${events[events.length - 1].month}, with what each one covers.`}
+  current="events"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{site.term} events</h1>
+      <p>
+        {eventCount} events, one a month from {events[0].month} to{' '}
+        {events[events.length - 1].month}. Dates, times and places are posted here as they are set.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+      <ol class="events">
+        {events.map((event, index) => (
+          <li class="event" id={event.id}>
+            <p class="event-month">{event.month}</p>
+            <div class="event-body">
+              <h2 class="h3">{event.title}</h2>
+              <p>{event.description}</p>
+              {event.link ? (
+                <a class="text-link" href={event.link}>
+                  Event details
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              ) : index === 0 ? (
+                <a class="text-link" href="#join">
+                  Join the list to get the date
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              ) : null}
+            </div>
+            {event.date ? (
+              <p class="event-when" data-set>
+                <time datetime={event.date}>{formatDate(event.date)}</time>
+                {event.place ? ` · ${event.place}` : ''}
+              </p>
+            ) : (
+              <p class="event-when">Date to be announced</p>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="events-foot">The group takes a summer break after May.</p>
+    </div>
+  </section>
+
+  <JoinBand />
+</Base>

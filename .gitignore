@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+npm-debug.log*
+
+# The national YG visual guide contains committee members' personal email
+# addresses, so it stays out of this public repository.
+KSEA Logos/*.pptx
+
+# Local-only tool settings and caches
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/reference/

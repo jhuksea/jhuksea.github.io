@@ -1,0 +1,32 @@
+---
+import { site, hasForm, joinHref } from '../lib/site';
+---
+
+<section class="join" id="join">
+  <div class="wrap join-inner">
+    <div class="join-copy">
+      <h2>Join the interest list for {site.term}</h2>
+      <p>
+        {hasForm
+          ? 'Fill in the interest form and we will let you know when the January information session is scheduled.'
+          : 'Send us an email and we will let you know when the January information session is scheduled.'}
+      </p>
+    </div>
+    <div class="join-actions">
+      <a class="btn btn-light" href={joinHref}>
+        {hasForm ? 'Open the interest form' : 'Email the group'}
+      </a>
+      <button class="btn btn-outline-light" type="button" data-copy={site.email}>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+          <path d="M5 15V6a2 2 0 0 1 2-2h9"></path>
+        </svg>
+        Copy our email address
+      </button>
+      <p class="join-address">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>

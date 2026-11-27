@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/global.css';
+import seal from '../assets/ksea-seal.png';
+import { site, nav } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Key of the nav item for the current page, if it has one. */
+  current?: string;
+}
+
+const { title, description, current } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#3954a5" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <Image src={seal} alt="" width={88} height={88} loading="eager" />
+          <span>{site.name}</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn-primary btn-small" href="#join">Join</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <Image src={seal} alt="" width={96} height={96} loading="lazy" />
+            <p>
+              <strong>{site.name}</strong>
+              The Young Generation group of the Korean-American Scientists and Engineers
+              Association at Johns Hopkins University.
+            </p>
+          </div>
+          <ul class="footer-links">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href="https://www.ksea.org" rel="noopener">ksea.org</a></li>
+          </ul>
+        </div>
+        <p class="footer-legal">
+          © {new Date().getFullYear()} {site.name}
+          {Astro.slots.has('credit') && (
+            <span class="footer-credit">
+              <slot name="credit" />
+            </span>
+          )}
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.getElementById('site-nav');
+
+      if (menuButton && nav) {
+        const setOpen = (open: boolean) => {
+          menuButton.setAttribute('aria-expanded', String(open));
+          nav.toggleAttribute('data-open', open);
+        };
+        menuButton.addEventListener('click', () => {
+          setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+        });
+        nav.addEventListener('click', (event) => {
+          if ((event.target as HTMLElement).closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            menuButton.focus();
+          }
+        });
+      }
+
+      const copyButton = document.querySelector<HTMLButtonElement>('[data-copy]');
+      const copyStatus = document.querySelector<HTMLElement>('.copy-status');
+
+      if (copyButton && copyStatus) {
+        copyButton.addEventListener('click', async () => {
+          const address = copyButton.dataset.copy ?? '';
+          try {
+            await navigator.clipboard.writeText(address);
+            copyStatus.textContent = 'Address copied. Paste it into a new email.';
+          } catch {
+            copyStatus.textContent = `Copying is blocked in this browser. The address is ${address}.`;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

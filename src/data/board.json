@@ -1,0 +1,32 @@
+[
+  {
+    "role": "President",
+    "name": "Minseo Choi",
+    "photo": "",
+    "does": "Sets the direction of the group, leads the board, and represents KSEA on and off campus."
+  },
+  {
+    "role": "Vice President",
+    "name": "",
+    "photo": "",
+    "does": "Helps run the board and keeps track of membership."
+  },
+  {
+    "role": "Treasurer",
+    "name": "Hyunwoo Zong",
+    "photo": "",
+    "does": "Manages the group's finances, event budgets and sponsor proposals."
+  },
+  {
+    "role": "Secretary",
+    "name": "Yeonwoo Chung",
+    "photo": "",
+    "does": "Keeps the group's records and stays in touch with national KSEA, alumni and invited speakers."
+  },
+  {
+    "role": "Public Relations Director",
+    "name": "Yoojin Nam",
+    "photo": "",
+    "does": "The first point of contact for members; runs the group's communications and newsletter."
+  }
+]
